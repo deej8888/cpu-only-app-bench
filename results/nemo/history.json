@@ -1,0 +1,22 @@
+{
+  "size": 1000,
+  "runs": [
+    {
+      "load_ms": 110,
+      "search_ms": 31,
+      "customer": "Booking 0733"
+    },
+    {
+      "load_ms": 104,
+      "search_ms": 29,
+      "customer": "Booking 0254"
+    },
+    {
+      "load_ms": 104,
+      "search_ms": 24,
+      "customer": "Booking 0871"
+    }
+  ],
+  "load_ms": 104,
+  "search_ms": 29
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilt Rentals — Pinball Machine Rental Desk</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="pinball-art" viewBox="0 0 120 150" role="img" aria-label="Original pinball playfield illustration" aria-hidden="true" focusable="false">
+        <rect x="6" y="6" width="108" height="138" rx="18" fill="#17123a" stroke="#ffb703" stroke-width="4"/>
+        <path d="M6 42 Q60 18 114 42" fill="none" stroke="#00e5ff" stroke-width="4"/>
+        <circle cx="38" cy="58" r="13" fill="#ff2e88" stroke="#fff" stroke-width="3"/>
+        <circle cx="82" cy="58" r="13" fill="#00e5ff" stroke="#fff" stroke-width="3"/>
+        <circle cx="60" cy="88" r="13" fill="#ffd60a" stroke="#fff" stroke-width="3"/>
+        <circle cx="60" cy="128" r="11" fill="#ff2e88" stroke="#fff" stroke-width="3"/>
+        <circle cx="60" cy="128" r="5" fill="#fff"/>
+        <line x1="22" y1="18" x2="22" y2="34" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <line x1="98" y1="18" x2="98" y2="34" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M18 138 L52 124" stroke="#ffb703" stroke-width="7" stroke-linecap="round"/>
+        <path d="M102 138 L68 124" stroke="#ffb703" stroke-width="7" stroke-linecap="round"/>
+        <text x="60" y="112" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif" font-weight="bold">TILT</text>
+      </svg>
+      <div>
+        <h1>Tilt Rentals</h1>
+        <p class="tagline">Pinball machine rental desk &middot; local staff</p>
+      </div>
+    </div>
+    <p class="header-note">Weekends +25% &middot; Start included, end excluded &middot; Max 14 days</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="book-heading">
+    <h2 id="book-heading">Book a machine</h2>
+    <p id="editing-note" class="editing-note" hidden>Editing an existing booking. Save to update it, or Discard to start over.</p>
+    <form id="booking-form" novalidate>
+      <div class="field">
+        <label for="customer">Customer name</label>
+        <input id="customer" name="customer" type="text" maxlength="60" autocomplete="name" placeholder="e.g. River Arcade">
+      </div>
+      <div class="date-row">
+        <div class="field">
+          <label for="start">Start date</label>
+          <input id="start" name="start" type="date" value="2027-07-09">
+        </div>
+        <div class="field">
+          <label for="end">End date</label>
+          <input id="end" name="end" type="date" value="2027-07-12">
+        </div>
+      </div>
+      <fieldset class="machines">
+        <legend>Machines &mdash; quantity to rent</legend>
+        <div class="qty-grid">
+          <div class="qty-row">
+            <label for="qty-A">A &mdash; Orbit Rush <span class="meta">Cap 2 &middot; $80/day</span></label>
+            <input id="qty-A" name="qty-A" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="qty-row">
+            <label for="qty-B">B &mdash; Neon Reef <span class="meta">Cap 1 &middot; $100/day</span></label>
+            <input id="qty-B" name="qty-B" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="qty-row">
+            <label for="qty-C">C &mdash; Lucky Strike <span class="meta">Cap 3 &middot; $60/day</span></label>
+            <input id="qty-C" name="qty-C" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+          <div class="qty-row">
+            <label for="qty-D">D &mdash; Moon Rally <span class="meta">Cap 1 &middot; $120/day</span></label>
+            <input id="qty-D" name="qty-D" type="number" min="0" step="1" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <p class="hint">Enter 0 for machines you do not need. Zero quantities are never sent.</p>
+      </fieldset>
+      <div class="quote-row">
+        <span class="quote-label" id="quote-label">Estimated total</span>
+        <output id="quote" class="quote" for="start end qty-A qty-B qty-C qty-D" aria-live="polite" aria-labelledby="quote-label">$0</output>
+      </div>
+      <p id="error" class="error" role="alert" aria-live="assertive" hidden></p>
+      <div class="actions">
+        <button id="submit" type="submit">Book rental</button>
+        <button id="discard" type="button" hidden>Discard edit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="calendar-heading">
+    <div class="section-head">
+      <h2 id="calendar-heading">Next seven days</h2>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <p class="hint">Free units per machine, starting on the start date above. Booked and out rentals use stock; returned and cancelled free it.</p>
+    <div class="stats-row">
+      <p class="revenue-line">Total revenue (all non-cancelled bookings): <span id="revenue">$0</span></p>
+    </div>
+    <div class="calendar-scroll">
+      <table id="calendar" aria-label="Seven day inventory calendar"></table>
+      <p id="calendar-empty" class="empty-note" hidden>Enter a valid start date to see the seven-day calendar.</p>
+    </div>
+    <p class="hint">Rates: A Orbit Rush cap 2 &middot; $80/day &middot; B Neon Reef cap 1 &middot; $100/day &middot; C Lucky Strike cap 3 &middot; $60/day &middot; D Moon Rally cap 1 &middot; $120/day. Saturdays and Sundays cost 25% more.</p>
+  </section>
+
+  <section class="card" aria-labelledby="list-heading">
+    <h2 id="list-heading">Bookings &amp; history</h2>
+    <div class="controls">
+      <div class="field">
+        <label for="search">Search by customer</label>
+        <input id="search" type="search" placeholder="Type a customer name" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="filter">Status filter</label>
+        <select id="filter">
+          <option value="all">All statuses</option>
+          <option value="booked">Booked</option>
+          <option value="out">Out</option>
+          <option value="returned">Returned</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <p id="loading" class="loading">Loading bookings&hellip;</p>
+    <p id="empty" class="empty-note" hidden></p>
+    <div id="bookings" class="booking-list"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Tilt Rentals &middot; Bookings are stored on the server and survive reloads.</p>
+</footer>
+</body>
+</html>

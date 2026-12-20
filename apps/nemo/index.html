@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172a3a">
+  <title>Tilt Rentals · Pinball desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#desk">Skip to the rental desk</a>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand-lockup">
+        <svg class="pinball-art" viewBox="0 0 180 220" role="img" aria-label="Original pinball machine illustration">
+          <path class="cabinet-shadow" d="M29 17h122l13 174H16Z"/>
+          <path class="cabinet" d="M35 10h110l12 174H23Z"/>
+          <path class="playfield" d="M43 23h94l9 143H34Z"/>
+          <path class="playfield-line" d="M52 36h76l6 116H46Z"/>
+          <path class="lane" d="M61 42v91M119 42v91"/>
+          <circle class="bumper bumper-one" cx="70" cy="70" r="15"/>
+          <circle class="bumper bumper-two" cx="110" cy="70" r="15"/>
+          <circle class="bumper bumper-three" cx="90" cy="105" r="15"/>
+          <circle class="bumper-core" cx="70" cy="70" r="6"/>
+          <circle class="bumper-core" cx="110" cy="70" r="6"/>
+          <circle class="bumper-core" cx="90" cy="105" r="6"/>
+          <path class="flipper" d="M58 151l25-9 4 8-25 9ZM122 151l-25-9-4 8 25 9Z"/>
+          <circle class="pinball" cx="90" cy="48" r="7"/>
+          <path class="plunger" d="M145 56v91M151 56v91"/>
+          <rect class="plunger-knob" x="141" y="43" width="14" height="15" rx="4"/>
+          <path class="cabinet-stripe" d="M27 184h126"/>
+        </svg>
+        <div>
+          <p class="eyebrow">LOCAL PINBALL DESK</p>
+          <h1>Tilt <span>Rentals</span></h1>
+          <p class="hero-copy">Good machines. Clear stock. Happy players.</p>
+        </div>
+      </div>
+      <div class="hero-tools">
+        <div class="revenue-block">
+          <span class="eyebrow">DESK REVENUE</span>
+          <strong id="revenue">$0</strong>
+          <small>All non-cancelled bookings</small>
+        </div>
+        <button id="refresh" class="button button-secondary" type="button">Refresh desk</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="desk" class="page-shell">
+    <section class="panel booking-panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">RESERVATION DESK</p>
+          <h2 id="form-title">Book a machine</h2>
+        </div>
+        <span id="mode-badge" class="mode-badge">Create</span>
+      </div>
+      <p class="section-intro">Start date is included; end date is excluded. Saturdays and Sundays add 25%.</p>
+      <form id="booking-form" novalidate>
+        <div class="field customer-field">
+          <label for="customer">Customer</label>
+          <input id="customer" name="customer" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Maya Chen" required>
+        </div>
+        <div class="date-grid">
+          <div class="field">
+            <label for="start">Rental start</label>
+            <input id="start" name="start" type="date" value="2027-07-09" min="2026-01-01" max="2030-12-31" required>
+          </div>
+          <div class="field">
+            <label for="end">Rental end <span class="label-note">(excluded)</span></label>
+            <input id="end" name="end" type="date" value="2027-07-12" min="2026-01-01" max="2030-12-31" required>
+          </div>
+        </div>
+
+        <fieldset class="machine-picker">
+          <legend>Machines &amp; quantities</legend>
+          <div class="machine-options">
+            <div class="machine-option">
+              <div class="machine-meta"><span class="machine-code">A</span><div><strong>Orbit Rush</strong><small>Capacity 2 · $80 weekday / $100 weekend</small></div></div>
+              <div class="qty-control"><label for="qty-A">Qty</label><input id="qty-A" name="qty-A" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+            </div>
+            <div class="machine-option">
+              <div class="machine-meta"><span class="machine-code">B</span><div><strong>Neon Reef</strong><small>Capacity 1 · $100 weekday / $125 weekend</small></div></div>
+              <div class="qty-control"><label for="qty-B">Qty</label><input id="qty-B" name="qty-B" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+            </div>
+            <div class="machine-option">
+              <div class="machine-meta"><span class="machine-code">C</span><div><strong>Lucky Strike</strong><small>Capacity 3 · $60 weekday / $75 weekend</small></div></div>
+              <div class="qty-control"><label for="qty-C">Qty</label><input id="qty-C" name="qty-C" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+            </div>
+            <div class="machine-option">
+              <div class="machine-meta"><span class="machine-code">D</span><div><strong>Moon Rally</strong><small>Capacity 1 · $120 weekday / $150 weekend</small></div></div>
+              <div class="qty-control"><label for="qty-D">Qty</label><input id="qty-D" name="qty-D" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quote-row">
+          <div><span class="quote-label">Live quote</span><small id="quote-detail">Choose machines to see the total</small></div>
+          <output id="quote" for="start end qty-A qty-B qty-C qty-D">$0</output>
+        </div>
+        <div id="error" class="message message-error" role="alert" hidden></div>
+        <div id="notice" class="message message-success" role="status" hidden></div>
+        <div class="form-actions">
+          <button id="submit" class="button button-primary" type="submit">Create booking</button>
+          <button id="discard" class="button button-quiet" type="button" hidden>Discard edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel calendar-panel" aria-labelledby="calendar-title">
+      <div class="section-heading calendar-heading">
+        <div>
+          <p class="eyebrow">STOCK AT A GLANCE</p>
+          <h2 id="calendar-title">Seven-day inventory</h2>
+        </div>
+        <p id="calendar-range" class="calendar-range">Loading dates…</p>
+      </div>
+      <div class="rate-strip" aria-label="Machine capacities and daily rates">
+        <span><b>A</b> Orbit Rush · cap 2 · $80/day</span>
+        <span><b>B</b> Neon Reef · cap 1 · $100/day</span>
+        <span><b>C</b> Lucky Strike · cap 3 · $60/day</span>
+        <span><b>D</b> Moon Rally · cap 1 · $120/day</span>
+      </div>
+      <p class="calendar-help">Free units per day. Weekend rates are already included in the quote.</p>
+      <div id="calendar-loading" class="loading-state">Loading inventory…</div>
+      <div id="calendar-empty" class="empty-state" hidden>Choose a valid start date to see the stock calendar.</div>
+      <div id="calendar" class="calendar-scroll" hidden></div>
+    </section>
+
+    <section class="panel bookings-panel" aria-labelledby="bookings-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE WHOLE HISTORY</p>
+          <h2 id="bookings-title">Reservations</h2>
+        </div>
+        <span id="booking-count" class="count-badge">0 bookings</span>
+      </div>
+      <div class="list-controls">
+        <div class="field search-field">
+          <label for="search">Search customer</label>
+          <input id="search" type="search" placeholder="Type a customer name" autocomplete="off">
+        </div>
+        <div class="field filter-field">
+          <label for="filter">Filter status</label>
+          <select id="filter">
+            <option value="all">All statuses</option>
+            <option value="booked">Booked</option>
+            <option value="out">Out</option>
+            <option value="returned">Returned</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+      </div>
+      <div id="list-loading" class="loading-state">Loading reservations…</div>
+      <div id="empty-state" class="empty-state" hidden>No reservations yet. Create the first booking above.</div>
+      <div id="no-results" class="empty-state" hidden>No reservations match these filters.</div>
+      <div id="booking-list" class="booking-list"></div>
+    </section>
+  </main>
+  <footer class="footer">Tilt Rentals · A little more play, a little less paperwork.</footer>
+</body>
+</html>

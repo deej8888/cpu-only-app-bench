@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Starts empty and reports all four capacities",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Mixed cart, weekend rates and trusted server pricing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Leap day, 14-day limit and year boundary",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Strict dates and valid rental lengths",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Rejects empty, fractional, zero and unknown items",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Customer and booking key validation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Malformed requests and missing records return JSON errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Replay ignores order of items and surrounding spaces",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Same key cannot change its original payload",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Rejected cart is atomic and its key is reusable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Back-to-back dates share the same machine",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Uses daily peak rather than summing disjoint reservations",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "One oversubscribed day blocks the entire range",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Edit excludes itself, changes dates and recalculates price",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Failed reschedule preserves original order and stock",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Bad edit and outdated versions cannot overwrite changes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Checkout holds inventory and return releases it",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Terminal and illegal transitions are rejected",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Cancellation restores stock once and keeps history",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Replay returns latest version after edit and cancellation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Cold restart retains records, stock and replay keys",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Two servers compete for one machine",
+    "ok": true,
+    "detail": "1 booking and 31 conflicts from 32 simultaneous requests."
+  },
+  {
+    "name": "Duplicate retries across two servers create only one order",
+    "ok": true,
+    "detail": "1 new order and 23 successful replays."
+  },
+  {
+    "name": "Simultaneous staff edits have a single winner",
+    "ok": true,
+    "detail": "1 update and 15 stale revisions rejected."
+  }
+]

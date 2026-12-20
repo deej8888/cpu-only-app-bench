@@ -1,0 +1,48 @@
+[
+  {
+    "name": "qwen",
+    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+    "files": [
+      {
+        "filename": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "bytes": 24719106144,
+        "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+      },
+      {
+        "filename": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+        "bytes": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    ]
+  },
+  {
+    "name": "muse",
+    "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+    "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+    "files": [
+      {
+        "filename": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+        "bytes": 15686273440,
+        "sha256": "ded20b3bb3e98b9872a53e6e4c59b4b2e4c77d793c9559ac5c534d415addeb91"
+      },
+      {
+        "filename": "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+        "bytes": 1883980192,
+        "sha256": "f60ab6dee1087d830cea161e8b9aa0190fe4e1dd857a78caa892aa2664f461d2"
+      }
+    ]
+  },
+  {
+    "name": "nemo",
+    "repository": "ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "revision": "48991d10ec5bf9742ac5f36964b3109b393728db",
+    "files": [
+      {
+        "bytes": 53382640032,
+        "filename": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+        "sha256": "6df4f05d9a7baabed209a5b935de5c5fe4770665915a1c1b07f1fa04f617da7b"
+      }
+    ]
+  }
+]

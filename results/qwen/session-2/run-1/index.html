@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tilt Rentals — Pinball Machine Rental Desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true" focusable="false">
+      <rect x="13" y="3" width="38" height="58" rx="11" fill="#241d4d" stroke="#37e6ff" stroke-width="2.5"/>
+      <circle cx="24" cy="18" r="5" fill="#ff4fa3"/>
+      <circle cx="41" cy="14" r="4" fill="#ffc247"/>
+      <circle cx="33" cy="27" r="4.5" fill="#37e6ff"/>
+      <circle cx="43" cy="38" r="6" fill="#f4f0ff"/>
+      <circle cx="41.5" cy="36.5" r="1.6" fill="#ffffff"/>
+      <path d="M19 48 l9 7" stroke="#ff4fa3" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M45 48 l-9 7" stroke="#ff4fa3" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="27" y="7" width="10" height="3" rx="1.5" fill="#ffc247"/>
+    </svg>
+    <div class="brand-text">
+      <h1>Tilt Rentals</h1>
+      <p>Pinball machine rental desk</p>
+    </div>
+  </div>
+  <div class="revenue-chip" title="Total of all non-cancelled bookings, including returned">
+    <span class="revenue-label">House revenue</span>
+    <strong id="revenue">$0</strong>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================ Booking form ============================ -->
+  <section class="panel" id="form-panel" aria-labelledby="form-title">
+    <h2 id="form-title">New booking</h2>
+    <p id="edit-note" class="edit-note" hidden>
+      Editing booking <code id="edit-id"></code> — saving keeps its history and bumps its version.
+    </p>
+
+    <form id="booking-form" novalidate>
+      <div class="field field-wide">
+        <label for="customer">Customer name</label>
+        <input id="customer" name="customer" type="text" maxlength="60" required
+               autocomplete="off" placeholder="e.g. Dana from Dave's Diner">
+      </div>
+
+      <div class="field">
+        <label for="start">Start date</label>
+        <input id="start" name="start" type="date" value="2027-07-09" required>
+      </div>
+      <div class="field">
+        <label for="end">End date <small>(excluded)</small></label>
+        <input id="end" name="end" type="date" value="2027-07-12" required>
+      </div>
+
+      <fieldset class="qty-grid">
+        <legend>Quantities <small>(0 = not rented)</small></legend>
+        <div class="qty-cell">
+          <label for="qty-A"><b class="chip chip-A">A</b> Orbit Rush <small>cap 2 · $80/day</small></label>
+          <input id="qty-A" type="number" min="0" max="2" step="1" value="0" inputmode="numeric">
+        </div>
+        <div class="qty-cell">
+          <label for="qty-B"><b class="chip chip-B">B</b> Neon Reef <small>cap 1 · $100/day</small></label>
+          <input id="qty-B" type="number" min="0" max="1" step="1" value="0" inputmode="numeric">
+        </div>
+        <div class="qty-cell">
+          <label for="qty-C"><b class="chip chip-C">C</b> Lucky Strike <small>cap 3 · $60/day</small></label>
+          <input id="qty-C" type="number" min="0" max="3" step="1" value="0" inputmode="numeric">
+        </div>
+        <div class="qty-cell">
+          <label for="qty-D"><b class="chip chip-D">D</b> Moon Rally <small>cap 1 · $120/day</small></label>
+          <input id="qty-D" type="number" min="0" max="1" step="1" value="0" inputmode="numeric">
+        </div>
+      </fieldset>
+
+      <p class="rate-note">Weekend days (Sat &amp; Sun) add 25% per machine.</p>
+
+      <div class="quote-row">
+        <span class="quote-label">Quote</span>
+        <output id="quote" for="customer start end qty-A qty-B qty-C qty-D">$0</output>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" id="submit" class="btn btn-primary">Create booking</button>
+        <button type="button" id="discard" class="btn btn-ghost" hidden>Discard edit</button>
+      </div>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <!-- ============================ Availability ============================ -->
+  <section class="panel" aria-labelledby="cal-title">
+    <div class="panel-head">
+      <h2 id="cal-title">Availability</h2>
+      <button type="button" id="refresh" class="btn btn-ghost">Refresh</button>
+    </div>
+    <p class="hint">Free machines per day for the rental range (up to 7 days from the start date).
+      Booked and out machines are reserved; returned and cancelled release stock.</p>
+    <div id="calendar" class="calendar" aria-live="polite">
+      <p class="state">Loading availability…</p>
+    </div>
+  </section>
+
+  <!-- ============================== Bookings ============================== -->
+  <section class="panel" aria-labelledby="list-title">
+    <div class="panel-head">
+      <h2 id="list-title">Bookings</h2>
+    </div>
+    <div class="controls">
+      <div class="field field-grow">
+        <label for="search">Search customer</label>
+        <input id="search" type="search" placeholder="Type part of a name…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="filter">Status</label>
+        <select id="filter">
+          <option value="all">All</option>
+          <option value="booked">Booked</option>
+          <option value="out">Out</option>
+          <option value="returned">Returned</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div id="list" class="list" aria-live="polite">
+      <p class="state">Loading bookings…</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>Tilt Rentals desk · stock is checked per day across the whole range · revenue counts every non-cancelled booking.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

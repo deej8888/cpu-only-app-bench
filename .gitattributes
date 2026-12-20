@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+apps/** -text
+first-session/** -text
+results/** -text
+follow-up/*.patch -text

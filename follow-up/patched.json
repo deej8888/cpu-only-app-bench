@@ -1,0 +1,71 @@
+{
+  "slow_refresh": {
+    "initial_quote": "$280",
+    "before_stale_refresh": {
+      "saved": [
+        "First Client"
+      ],
+      "shown": 1,
+      "quote": "\u2014",
+      "qty": "0",
+      "draft": "",
+      "revenue": "$280",
+      "error": ""
+    },
+    "after": {
+      "saved": [
+        "First Client"
+      ],
+      "shown": 1,
+      "quote": "\u2014",
+      "qty": "0",
+      "draft": "",
+      "revenue": "$280",
+      "error": ""
+    }
+  },
+  "typing": {
+    "initial_quote": "$280",
+    "typed": "Next Client",
+    "after": {
+      "saved": [
+        "First Client"
+      ],
+      "shown": 1,
+      "quote": "$280",
+      "qty": "1",
+      "draft": "Next Client",
+      "revenue": "$280",
+      "error": ""
+    }
+  },
+  "failed_read": {
+    "initial_quote": "$280",
+    "after": {
+      "saved": [
+        "First Client"
+      ],
+      "shown": 1,
+      "quote": "\u2014",
+      "qty": "0",
+      "draft": "",
+      "revenue": "$280",
+      "error": "Could not refresh bookings. Press Refresh to try again."
+    }
+  },
+  "lost_then_new": {
+    "initial_quote": "$280",
+    "after": {
+      "saved": [
+        "Next Client",
+        "First Client"
+      ],
+      "shown": 2,
+      "quote": "\u2014",
+      "qty": "0",
+      "draft": "",
+      "revenue": "$560",
+      "error": ""
+    }
+  }
+}
