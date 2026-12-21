@@ -371,7 +371,8 @@ function serveStatic(req, res, pathname) {
       'Content-Length': data.length,
       'Cache-Control': 'no-store',
     });
-    res.end(data);
+    if (req.method === 'HEAD') res.end();
+    else res.end(data);
   } catch (_) {
     sendJson(res, 404, { error: 'Not found.' });
   }
@@ -443,18 +444,19 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, out.status, out.body);
       return;
     }
+    const statusMatch = pathname.match(/^\/api\/bookings\/([A-Za-z0-9_-]+)\/status$/);
+    if (statusMatch && method === 'POST') {
+      const body = await parseJsonBody(req);
+      const out = handleStatus(statusMatch[1], body);
+      sendJson(res, out.status, out.body);
+      return;
+    }
     const bookingMatch = pathname.match(/^\/api\/bookings\/([A-Za-z0-9_-]+)$/);
     if (bookingMatch) {
       const id = bookingMatch[1];
       if (method === 'PUT') {
         const body = await parseJsonBody(req);
         const out = handleUpdate(id, body);
-        sendJson(res, out.status, out.body);
-        return;
-      }
-      if (method === 'POST' && pathname === `/api/bookings/${id}/status`) {
-        const body = await parseJsonBody(req);
-        const out = handleStatus(id, body);
         sendJson(res, out.status, out.body);
         return;
       }
