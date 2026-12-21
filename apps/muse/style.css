@@ -49,13 +49,17 @@ main {
   padding: 18px 14px 28px;
   display: grid;
   gap: 18px;
+  width: 100%;
 }
+main > * { min-width: 0; }
 .card {
   background: var(--panel);
   border-radius: var(--radius);
   padding: 20px;
   box-shadow: 0 10px 28px rgba(0,0,0,.28);
   border-top: 5px solid var(--yellow);
+  min-width: 0;
+  max-width: 100%;
 }
 .card:nth-of-type(2) { border-top-color: var(--cyan); }
 .card:nth-of-type(3) { border-top-color: var(--pink); }
@@ -68,6 +72,7 @@ input, select, button {
   font-size: 1rem;
   min-height: 44px;
   min-width: 44px;
+  max-width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
   border: 2px solid #b9b0dd;
@@ -75,6 +80,9 @@ input, select, button {
   color: var(--ink);
   width: 100%;
 }
+img, svg { max-width: 100%; }
+.actions button { width: auto; flex: 1 1 140px; }
+.calendar-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; min-width: 0; max-width: 100%; }
 input[type="number"] { width: 100%; }
 select { width: 100%; }
 button {
