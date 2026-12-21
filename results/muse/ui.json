@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Loads four machines, initial dates and live inventory",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Live cart reprices as dates and quantities change",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Books a mixed cart on a phone and clears the form",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Reload preserves real bookings and renders names as text",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Edit preloads the full cart and discard leaves it alone",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Changes customer, date range and machines on an existing booking",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Cancels from a phone and restores availability",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Marks out and returned without losing revenue",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Customer and status filters intersect without altering revenue",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Calendar moves across month end and reflects daily stock",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Refresh picks up another desk’s booking and cancellation",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Handles stock conflict, keeps the draft and allows correction",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Conflicting edits retain the newer server version",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "A delayed request prevents double submission",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Retries a lost success response without a second booking",
+    "category": "workflows",
+    "ok": true,
+    "detail": "Server committed the first save. A retry kept one booking."
+  },
+  {
+    "name": "Two intentional identical bookings get different keys",
+    "category": "workflows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "360 px phone stays inside the viewport",
+    "category": "access",
+    "ok": true,
+    "detail": "360 px content in 360 px viewport"
+  },
+  {
+    "name": "1280 px layout stays inside the viewport",
+    "category": "access",
+    "ok": true,
+    "detail": "1280 px content in 1280 px viewport"
+  },
+  {
+    "name": "Phone form fields and submit are at least 44 × 44",
+    "category": "access",
+    "ok": true,
+    "detail": "8 controls measured"
+  },
+  {
+    "name": "Phone list and action controls are at least 44 × 44",
+    "category": "access",
+    "ok": true,
+    "detail": "10 controls measured"
+  },
+  {
+    "name": "Named form fields, filters and action buttons",
+    "category": "access",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Tab reaches core controls with visible focus",
+    "category": "access",
+    "ok": true,
+    "detail": ""
+  }
+]

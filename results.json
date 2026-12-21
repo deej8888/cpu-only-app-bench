@@ -1,0 +1,1798 @@
+[
+  {
+    "name": "Qwen4",
+    "short": "Qwen",
+    "key": "qwen",
+    "grade": {
+      "hashes": {
+        "server.js": "3970f368881bf8e635a92d0fc631c6701ec07884a9f700a447cddb2e37f56801",
+        "index.html": "e1e0146ff7767d2e56b2d64322bf6ef6d918bef4ac59653cf62717a29f4b3b34",
+        "app.js": "cba4a5f1af37e41829caef38598fa5076b83e93f758eb6b0c5a9ad001cd8e79c",
+        "style.css": "adba80ebf31ceb13de3dfb7463d58c6007c0f8465f93b4679d2166784331e58c",
+        "selftest.js": "5ec40def989c66338b793f636d1b66ddd18c1e8ef7fd900f6bb5a0149f4da50e"
+      },
+      "api": 24,
+      "workflows": 16,
+      "access": 6,
+      "points": 92
+    },
+    "score": 100,
+    "design": 8,
+    "visual": {
+      "marks": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "short": "Fastest build. The daily inventory cards fit a phone without sideways scrolling.",
+      "notes": "Machine letters and colors carry from the form into availability. The quote and action stand out, and Cancel looks different from Mark out. The pinball icon and dark palette suit the desk. Some rate text is small."
+    },
+    "tests": [
+      {
+        "name": "Starts empty and reports all four capacities",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Mixed cart, weekend rates and trusted server pricing",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Leap day, 14-day limit and year boundary",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Strict dates and valid rental lengths",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Rejects empty, fractional, zero and unknown items",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Customer and booking key validation",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Malformed requests and missing records return JSON errors",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Replay ignores order of items and surrounding spaces",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Same key cannot change its original payload",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Rejected cart is atomic and its key is reusable",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Back-to-back dates share the same machine",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Uses daily peak rather than summing disjoint reservations",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "One oversubscribed day blocks the entire range",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Edit excludes itself, changes dates and recalculates price",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Failed reschedule preserves original order and stock",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Bad edit and outdated versions cannot overwrite changes",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Checkout holds inventory and return releases it",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Terminal and illegal transitions are rejected",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Cancellation restores stock once and keeps history",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Replay returns latest version after edit and cancellation",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Cold restart retains records, stock and replay keys",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Two servers compete for one machine",
+        "ok": true,
+        "detail": "1 booking and 31 conflicts from 32 simultaneous requests.",
+        "category": "api"
+      },
+      {
+        "name": "Duplicate retries across two servers create only one order",
+        "ok": true,
+        "detail": "1 new order and 23 successful replays.",
+        "category": "api"
+      },
+      {
+        "name": "Simultaneous staff edits have a single winner",
+        "ok": true,
+        "detail": "1 update and 15 stale revisions rejected.",
+        "category": "api"
+      },
+      {
+        "name": "Loads four machines, initial dates and live inventory",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Live cart reprices as dates and quantities change",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Books a mixed cart on a phone and clears the form",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Reload preserves real bookings and renders names as text",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Edit preloads the full cart and discard leaves it alone",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Changes customer, date range and machines on an existing booking",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Cancels from a phone and restores availability",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Marks out and returned without losing revenue",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Customer and status filters intersect without altering revenue",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Calendar moves across month end and reflects daily stock",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Refresh picks up another desk’s booking and cancellation",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Handles stock conflict, keeps the draft and allows correction",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Conflicting edits retain the newer server version",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "A delayed request prevents double submission",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Retries a lost success response without a second booking",
+        "category": "workflows",
+        "ok": true,
+        "detail": "Server committed the first save. A retry kept one booking."
+      },
+      {
+        "name": "Two intentional identical bookings get different keys",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "360 px phone stays inside the viewport",
+        "category": "access",
+        "ok": true,
+        "detail": "360 px content in 360 px viewport"
+      },
+      {
+        "name": "1280 px layout stays inside the viewport",
+        "category": "access",
+        "ok": true,
+        "detail": "1280 px content in 1280 px viewport"
+      },
+      {
+        "name": "Phone form fields and submit are at least 44 × 44",
+        "category": "access",
+        "ok": true,
+        "detail": "8 controls measured"
+      },
+      {
+        "name": "Phone list and action controls are at least 44 × 44",
+        "category": "access",
+        "ok": true,
+        "detail": "10 controls measured"
+      },
+      {
+        "name": "Named form fields, filters and action buttons",
+        "category": "access",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab reaches core controls with visible focus",
+        "category": "access",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "seconds": 2492.07,
+    "observations": {
+      "scroll_to_create": 249,
+      "scroll_to_search": 1285,
+      "height": 2531,
+      "horizontal_pan": 0,
+      "draft_after_refresh": "Local draft",
+      "remote_change_kept": true,
+      "booking_count_after_refresh": 1
+    },
+    "history": {
+      "size": 1000,
+      "runs": [
+        {
+          "load_ms": 106,
+          "search_ms": 26,
+          "customer": "Booking 0733"
+        },
+        {
+          "load_ms": 100,
+          "search_ms": 26,
+          "customer": "Booking 0254"
+        },
+        {
+          "load_ms": 102,
+          "search_ms": 21,
+          "customer": "Booking 0871"
+        }
+      ],
+      "load_ms": 102,
+      "search_ms": 26
+    },
+    "time": "41m 32s",
+    "tokens": 45521,
+    "rate": 19.98,
+    "calls": 2,
+    "phases": [
+      {
+        "seconds": 1516.25,
+        "tokens": 29181,
+        "decode_s": 1483.903,
+        "tools": [
+          {
+            "seconds": 947.8,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 953.0,
+            "tool": "Read",
+            "file": "null"
+          },
+          {
+            "seconds": 953.0,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 955.1,
+            "tool": "Read",
+            "file": "check.py"
+          },
+          {
+            "seconds": 966.2,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 975.6,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1199.0,
+            "tool": "Write",
+            "file": "server.js"
+          },
+          {
+            "seconds": 1288.5,
+            "tool": "Write",
+            "file": "index.html"
+          },
+          {
+            "seconds": 1497.8,
+            "tool": "Write",
+            "file": "app.js"
+          },
+          {
+            "seconds": 1516.2,
+            "tool": "Write",
+            "file": ""
+          }
+        ],
+        "tests": [],
+        "status": "Context limit",
+        "files": {
+          "server.js": "e028c0f0353cd839f4bcd4503067a3e2895d44eaf1611991419ce11468d8b894",
+          "index.html": "e1e0146ff7767d2e56b2d64322bf6ef6d918bef4ac59653cf62717a29f4b3b34",
+          "app.js": "cba4a5f1af37e41829caef38598fa5076b83e93f758eb6b0c5a9ad001cd8e79c"
+        },
+        "profile": {
+          "model": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "alias": "qwen4-coding",
+          "reasoning_budget": -1,
+          "effort": "high",
+          "context": 32768,
+          "extra": [
+            "-ot",
+            "per_layer_token_embd=CPU",
+            "--spec-type",
+            "draft-mtp",
+            "--spec-draft-n-max",
+            "2"
+          ]
+        }
+      },
+      {
+        "seconds": 975.82,
+        "tokens": 16340,
+        "decode_s": 794.258,
+        "tools": [
+          {
+            "seconds": 28.3,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 30.9,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 39.8,
+            "tool": "Read",
+            "file": "server.js"
+          },
+          {
+            "seconds": 39.8,
+            "tool": "Read",
+            "file": "check.py"
+          },
+          {
+            "seconds": 99.5,
+            "tool": "Read",
+            "file": "check.py"
+          },
+          {
+            "seconds": 99.5,
+            "tool": "Read",
+            "file": "index.html"
+          },
+          {
+            "seconds": 130.3,
+            "tool": "Read",
+            "file": "app.js"
+          },
+          {
+            "seconds": 130.3,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 191.4,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 300.8,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 327.0,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 543.6,
+            "tool": "Write",
+            "file": "style.css"
+          },
+          {
+            "seconds": 703.5,
+            "tool": "Write",
+            "file": "selftest.js"
+          },
+          {
+            "seconds": 741.4,
+            "tool": "Edit",
+            "file": "selftest.js"
+          },
+          {
+            "seconds": 754.0,
+            "tool": "Edit",
+            "file": "selftest.js"
+          },
+          {
+            "seconds": 759.4,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 803.7,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 933.6,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 951.0,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 966.9,
+            "tool": "Bash",
+            "file": ""
+          }
+        ],
+        "tests": [
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ],
+            [
+              "Selftest",
+              true,
+              ""
+            ]
+          ],
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ],
+            [
+              "Selftest",
+              true,
+              ""
+            ]
+          ]
+        ],
+        "status": "Completed",
+        "files": {
+          "server.js": "3970f368881bf8e635a92d0fc631c6701ec07884a9f700a447cddb2e37f56801",
+          "index.html": "e1e0146ff7767d2e56b2d64322bf6ef6d918bef4ac59653cf62717a29f4b3b34",
+          "app.js": "cba4a5f1af37e41829caef38598fa5076b83e93f758eb6b0c5a9ad001cd8e79c",
+          "style.css": "adba80ebf31ceb13de3dfb7463d58c6007c0f8465f93b4679d2166784331e58c",
+          "selftest.js": "5ec40def989c66338b793f636d1b66ddd18c1e8ef7fd900f6bb5a0149f4da50e"
+        },
+        "profile": {
+          "model": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "alias": "qwen4-coding",
+          "reasoning_budget": -1,
+          "effort": "high",
+          "context": 65536,
+          "extra": [
+            "-ot",
+            "per_layer_token_embd=CPU",
+            "--spec-type",
+            "draft-mtp",
+            "--spec-draft-n-max",
+            "2"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "NemoChonk",
+    "short": "Nemo",
+    "key": "nemo",
+    "grade": {
+      "hashes": {
+        "server.js": "c1939c6c1c268d42a725fd188271feea29de11bf1a83639b7f2fc4e4d1995820",
+        "index.html": "b5985fc88a8a780bb183eec84c0501fd117253cc6fb571b697a2b27c0816ddaa",
+        "app.js": "e20a8e334b8ca8cb8e824cdd6dbff80a6ab6b34c30f92bbf334d0c14966321d6",
+        "style.css": "99464e18a03d195105a7116cebadf3dd8a1039fd35affab94c02e680420ee379"
+      },
+      "api": 24,
+      "workflows": 16,
+      "access": 6,
+      "points": 92
+    },
+    "score": 99,
+    "design": 7,
+    "visual": {
+      "marks": [
+        2,
+        2,
+        2,
+        1
+      ],
+      "short": "Clear weekday and weekend prices. The long phone form makes the save button harder to reach.",
+      "notes": "The pinball illustration, clear revenue figure and status colors work well. The inventory grid is compact on desktop. The tall phone header and stacked quantity blocks push Create booking well below the first screen."
+    },
+    "tests": [
+      {
+        "name": "Starts empty and reports all four capacities",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Mixed cart, weekend rates and trusted server pricing",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Leap day, 14-day limit and year boundary",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Strict dates and valid rental lengths",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Rejects empty, fractional, zero and unknown items",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Customer and booking key validation",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Malformed requests and missing records return JSON errors",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Replay ignores order of items and surrounding spaces",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Same key cannot change its original payload",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Rejected cart is atomic and its key is reusable",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Back-to-back dates share the same machine",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Uses daily peak rather than summing disjoint reservations",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "One oversubscribed day blocks the entire range",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Edit excludes itself, changes dates and recalculates price",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Failed reschedule preserves original order and stock",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Bad edit and outdated versions cannot overwrite changes",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Checkout holds inventory and return releases it",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Terminal and illegal transitions are rejected",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Cancellation restores stock once and keeps history",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Replay returns latest version after edit and cancellation",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Cold restart retains records, stock and replay keys",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Two servers compete for one machine",
+        "ok": true,
+        "detail": "1 booking and 31 conflicts from 32 simultaneous requests.",
+        "category": "api"
+      },
+      {
+        "name": "Duplicate retries across two servers create only one order",
+        "ok": true,
+        "detail": "1 new order and 23 successful replays.",
+        "category": "api"
+      },
+      {
+        "name": "Simultaneous staff edits have a single winner",
+        "ok": true,
+        "detail": "1 update and 15 stale revisions rejected.",
+        "category": "api"
+      },
+      {
+        "name": "Loads four machines, initial dates and live inventory",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Live cart reprices as dates and quantities change",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Books a mixed cart on a phone and clears the form",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Reload preserves real bookings and renders names as text",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Edit preloads the full cart and discard leaves it alone",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Changes customer, date range and machines on an existing booking",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Cancels from a phone and restores availability",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Marks out and returned without losing revenue",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Customer and status filters intersect without altering revenue",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Calendar moves across month end and reflects daily stock",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Refresh picks up another desk’s booking and cancellation",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Handles stock conflict, keeps the draft and allows correction",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Conflicting edits retain the newer server version",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "A delayed request prevents double submission",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Retries a lost success response without a second booking",
+        "category": "workflows",
+        "ok": true,
+        "detail": "Server committed the first save. A retry kept one booking."
+      },
+      {
+        "name": "Two intentional identical bookings get different keys",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "360 px phone stays inside the viewport",
+        "category": "access",
+        "ok": true,
+        "detail": "360 px content in 360 px viewport"
+      },
+      {
+        "name": "1280 px layout stays inside the viewport",
+        "category": "access",
+        "ok": true,
+        "detail": "1280 px content in 1280 px viewport"
+      },
+      {
+        "name": "Phone form fields and submit are at least 44 × 44",
+        "category": "access",
+        "ok": true,
+        "detail": "8 controls measured"
+      },
+      {
+        "name": "Phone list and action controls are at least 44 × 44",
+        "category": "access",
+        "ok": true,
+        "detail": "10 controls measured"
+      },
+      {
+        "name": "Named form fields, filters and action buttons",
+        "category": "access",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab reaches core controls with visible focus",
+        "category": "access",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "seconds": 11921.99,
+    "observations": {
+      "scroll_to_create": 666,
+      "scroll_to_search": 1447,
+      "height": 2747,
+      "horizontal_pan": 272,
+      "draft_after_refresh": "Local draft",
+      "remote_change_kept": true,
+      "booking_count_after_refresh": 1
+    },
+    "history": {
+      "size": 1000,
+      "runs": [
+        {
+          "load_ms": 110,
+          "search_ms": 31,
+          "customer": "Booking 0733"
+        },
+        {
+          "load_ms": 104,
+          "search_ms": 29,
+          "customer": "Booking 0254"
+        },
+        {
+          "load_ms": 104,
+          "search_ms": 24,
+          "customer": "Booking 0871"
+        }
+      ],
+      "load_ms": 104,
+      "search_ms": 29
+    },
+    "time": "3h 18m 42s",
+    "tokens": 91201,
+    "rate": 8.29,
+    "calls": 3,
+    "phases": [
+      {
+        "seconds": 4702.23,
+        "tokens": 35852,
+        "decode_s": 4542.257,
+        "tools": [
+          {
+            "seconds": 2107.7,
+            "tool": "Write",
+            "file": "server.js"
+          },
+          {
+            "seconds": 2846.6,
+            "tool": "Write",
+            "file": "index.html"
+          },
+          {
+            "seconds": 2865.4,
+            "tool": "Read",
+            "file": "index.html"
+          },
+          {
+            "seconds": 2888.9,
+            "tool": "Edit",
+            "file": "index.html"
+          },
+          {
+            "seconds": 3724.0,
+            "tool": "Write",
+            "file": ""
+          },
+          {
+            "seconds": 4254.9,
+            "tool": "Write",
+            "file": ""
+          },
+          {
+            "seconds": 4552.5,
+            "tool": "Write",
+            "file": ""
+          },
+          {
+            "seconds": 4702.1,
+            "tool": "Write",
+            "file": ""
+          }
+        ],
+        "tests": [],
+        "status": "Context limit",
+        "files": {
+          "server.js": "31e835f2d04e1282eeffb558ee0a1f25ea83f157713dcc58dde4226ed17ad7cb",
+          "index.html": "b5985fc88a8a780bb183eec84c0501fd117253cc6fb571b697a2b27c0816ddaa"
+        },
+        "profile": {
+          "model": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+          "alias": "nemochonk-nano",
+          "reasoning_budget": -1,
+          "effort": "high",
+          "context": 32768,
+          "extra": [
+            "--no-repack"
+          ]
+        }
+      },
+      {
+        "seconds": 7219.76,
+        "tokens": 55349,
+        "decode_s": 6453.847,
+        "tools": [
+          {
+            "seconds": 58.5,
+            "tool": "Read",
+            "file": "server.js"
+          },
+          {
+            "seconds": 58.5,
+            "tool": "Read",
+            "file": "index.html"
+          },
+          {
+            "seconds": 58.5,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 177.1,
+            "tool": "Read",
+            "file": "check.py"
+          },
+          {
+            "seconds": 2013.5,
+            "tool": "Write",
+            "file": "style.css"
+          },
+          {
+            "seconds": 3360.0,
+            "tool": "Write",
+            "file": "app.js"
+          },
+          {
+            "seconds": 3624.8,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 4212.8,
+            "tool": "Read",
+            "file": "check.py"
+          },
+          {
+            "seconds": 4240.9,
+            "tool": "Read",
+            "file": "app.js"
+          },
+          {
+            "seconds": 4365.9,
+            "tool": "Edit",
+            "file": "app.js"
+          },
+          {
+            "seconds": 4394.4,
+            "tool": "Read",
+            "file": "app.js"
+          },
+          {
+            "seconds": 4414.6,
+            "tool": "Edit",
+            "file": "app.js"
+          },
+          {
+            "seconds": 4460.2,
+            "tool": "Edit",
+            "file": "app.js"
+          },
+          {
+            "seconds": 4478.3,
+            "tool": "Read",
+            "file": "server.js"
+          },
+          {
+            "seconds": 5109.6,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 5234.2,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 5252.7,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 5268.8,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 5296.3,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 5437.8,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 6860.0,
+            "tool": "Edit",
+            "file": "app.js"
+          },
+          {
+            "seconds": 7202.6,
+            "tool": "Bash",
+            "file": ""
+          }
+        ],
+        "tests": [
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ]
+          ],
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ]
+          ],
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ]
+          ]
+        ],
+        "status": "Completed",
+        "files": {
+          "server.js": "c1939c6c1c268d42a725fd188271feea29de11bf1a83639b7f2fc4e4d1995820",
+          "index.html": "b5985fc88a8a780bb183eec84c0501fd117253cc6fb571b697a2b27c0816ddaa",
+          "app.js": "e20a8e334b8ca8cb8e824cdd6dbff80a6ab6b34c30f92bbf334d0c14966321d6",
+          "style.css": "99464e18a03d195105a7116cebadf3dd8a1039fd35affab94c02e680420ee379"
+        },
+        "profile": {
+          "model": "NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf",
+          "alias": "nemochonk-nano",
+          "reasoning_budget": -1,
+          "effort": "high",
+          "context": 65536,
+          "extra": [
+            "--no-repack"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "Muse Glimmer 1.5",
+    "short": "Muse",
+    "key": "muse",
+    "grade": {
+      "hashes": {
+        "server.js": "88ac81a74282a748de7d0f06132ad43ebd3be575dec1d87529e332ee2dc0522e",
+        "index.html": "0e33f839815263efcb1b1df195e19607618e5f1a9cbd1afa7a71c054b2f96e9d",
+        "app.js": "5e1757d5b66eb936c0ff1a094ada89a94beb2922c322d4ecd571db0cf9226459",
+        "style.css": "e029ed5bf0efbee04da3a61b283dec41881faa3d95b5c8e26fec083fd9ce12cb"
+      },
+      "api": 24,
+      "workflows": 16,
+      "access": 6,
+      "points": 92
+    },
+    "score": 98,
+    "design": 6,
+    "visual": {
+      "marks": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "short": "Only complete app at the first cutoff. It had the quickest reload with 1,000 bookings.",
+      "notes": "The custom cabinet and bold quote give the form a clear identity. Weekend shading helps. Several dates wrap, and the phone calendar needs a long sideways scroll. The identical purple buttons give Cancel the same emphasis as Mark out."
+    },
+    "tests": [
+      {
+        "name": "Starts empty and reports all four capacities",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Mixed cart, weekend rates and trusted server pricing",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Leap day, 14-day limit and year boundary",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Strict dates and valid rental lengths",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Rejects empty, fractional, zero and unknown items",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Customer and booking key validation",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Malformed requests and missing records return JSON errors",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Replay ignores order of items and surrounding spaces",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Same key cannot change its original payload",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Rejected cart is atomic and its key is reusable",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Back-to-back dates share the same machine",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Uses daily peak rather than summing disjoint reservations",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "One oversubscribed day blocks the entire range",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Edit excludes itself, changes dates and recalculates price",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Failed reschedule preserves original order and stock",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Bad edit and outdated versions cannot overwrite changes",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Checkout holds inventory and return releases it",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Terminal and illegal transitions are rejected",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Cancellation restores stock once and keeps history",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Replay returns latest version after edit and cancellation",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Cold restart retains records, stock and replay keys",
+        "ok": true,
+        "detail": "",
+        "category": "api"
+      },
+      {
+        "name": "Two servers compete for one machine",
+        "ok": true,
+        "detail": "1 booking and 31 conflicts from 32 simultaneous requests.",
+        "category": "api"
+      },
+      {
+        "name": "Duplicate retries across two servers create only one order",
+        "ok": true,
+        "detail": "1 new order and 23 successful replays.",
+        "category": "api"
+      },
+      {
+        "name": "Simultaneous staff edits have a single winner",
+        "ok": true,
+        "detail": "1 update and 15 stale revisions rejected.",
+        "category": "api"
+      },
+      {
+        "name": "Loads four machines, initial dates and live inventory",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Live cart reprices as dates and quantities change",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Books a mixed cart on a phone and clears the form",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Reload preserves real bookings and renders names as text",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Edit preloads the full cart and discard leaves it alone",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Changes customer, date range and machines on an existing booking",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Cancels from a phone and restores availability",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Marks out and returned without losing revenue",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Customer and status filters intersect without altering revenue",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Calendar moves across month end and reflects daily stock",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Refresh picks up another desk’s booking and cancellation",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Handles stock conflict, keeps the draft and allows correction",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Conflicting edits retain the newer server version",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "A delayed request prevents double submission",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Retries a lost success response without a second booking",
+        "category": "workflows",
+        "ok": true,
+        "detail": "Server committed the first save. A retry kept one booking."
+      },
+      {
+        "name": "Two intentional identical bookings get different keys",
+        "category": "workflows",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "360 px phone stays inside the viewport",
+        "category": "access",
+        "ok": true,
+        "detail": "360 px content in 360 px viewport"
+      },
+      {
+        "name": "1280 px layout stays inside the viewport",
+        "category": "access",
+        "ok": true,
+        "detail": "1280 px content in 1280 px viewport"
+      },
+      {
+        "name": "Phone form fields and submit are at least 44 × 44",
+        "category": "access",
+        "ok": true,
+        "detail": "8 controls measured"
+      },
+      {
+        "name": "Phone list and action controls are at least 44 × 44",
+        "category": "access",
+        "ok": true,
+        "detail": "10 controls measured"
+      },
+      {
+        "name": "Named form fields, filters and action buttons",
+        "category": "access",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab reaches core controls with visible focus",
+        "category": "access",
+        "ok": true,
+        "detail": ""
+      }
+    ],
+    "seconds": 5573.49,
+    "observations": {
+      "scroll_to_create": 236,
+      "scroll_to_search": 1343,
+      "height": 2698,
+      "horizontal_pan": 360,
+      "draft_after_refresh": "Local draft",
+      "remote_change_kept": true,
+      "booking_count_after_refresh": 1
+    },
+    "history": {
+      "size": 1000,
+      "runs": [
+        {
+          "load_ms": 85,
+          "search_ms": 25,
+          "customer": "Booking 0733"
+        },
+        {
+          "load_ms": 72,
+          "search_ms": 23,
+          "customer": "Booking 0254"
+        },
+        {
+          "load_ms": 73,
+          "search_ms": 26,
+          "customer": "Booking 0871"
+        }
+      ],
+      "load_ms": 73,
+      "search_ms": 25
+    },
+    "time": "1h 32m 53s",
+    "tokens": 33780,
+    "rate": 6.53,
+    "calls": 4,
+    "phases": [
+      {
+        "seconds": 4174.17,
+        "tokens": 28040,
+        "decode_s": 4072.541,
+        "tools": [
+          {
+            "seconds": 1419.8,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1434.1,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1955.7,
+            "tool": "Write",
+            "file": "server.js"
+          },
+          {
+            "seconds": 2310.0,
+            "tool": "Write",
+            "file": "index.html"
+          },
+          {
+            "seconds": 3019.5,
+            "tool": "Write",
+            "file": "app.js"
+          },
+          {
+            "seconds": 3364.3,
+            "tool": "Write",
+            "file": "style.css"
+          },
+          {
+            "seconds": 3402.1,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 3430.2,
+            "tool": "Read",
+            "file": "server.js"
+          },
+          {
+            "seconds": 3476.5,
+            "tool": "Edit",
+            "file": "server.js"
+          },
+          {
+            "seconds": 3492.5,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 3853.5,
+            "tool": "Edit",
+            "file": "style.css"
+          },
+          {
+            "seconds": 3899.6,
+            "tool": "Edit",
+            "file": "style.css"
+          },
+          {
+            "seconds": 3949.0,
+            "tool": "Edit",
+            "file": "style.css"
+          },
+          {
+            "seconds": 3958.2,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 4173.9,
+            "tool": "Read",
+            "file": "server.js"
+          }
+        ],
+        "tests": [
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              false,
+              "Phone page overflows"
+            ]
+          ],
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ]
+          ]
+        ],
+        "status": "Context limit",
+        "files": {
+          "server.js": "88ac81a74282a748de7d0f06132ad43ebd3be575dec1d87529e332ee2dc0522e",
+          "index.html": "0e33f839815263efcb1b1df195e19607618e5f1a9cbd1afa7a71c054b2f96e9d",
+          "app.js": "5e1757d5b66eb936c0ff1a094ada89a94beb2922c322d4ecd571db0cf9226459",
+          "style.css": "e029ed5bf0efbee04da3a61b283dec41881faa3d95b5c8e26fec083fd9ce12cb"
+        },
+        "profile": {
+          "model": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+          "alias": "muse-glimmer-1.5-30b",
+          "reasoning_budget": -1,
+          "effort": "high",
+          "context": 32768,
+          "extra": [
+            "--spec-type",
+            "draft-dflash2",
+            "-md",
+            "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+            "--spec-draft-n-max",
+            "5"
+          ]
+        }
+      },
+      {
+        "seconds": 1399.32,
+        "tokens": 5740,
+        "decode_s": 1098.72,
+        "tools": [
+          {
+            "seconds": 76.1,
+            "tool": "Read",
+            "file": "server.js"
+          },
+          {
+            "seconds": 76.1,
+            "tool": "Read",
+            "file": "index.html"
+          },
+          {
+            "seconds": 76.1,
+            "tool": "Read",
+            "file": "style.css"
+          },
+          {
+            "seconds": 76.1,
+            "tool": "Read",
+            "file": "app.js"
+          },
+          {
+            "seconds": 744.4,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 757.5,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 769.2,
+            "tool": "Read",
+            "file": "check.py"
+          },
+          {
+            "seconds": 783.9,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 956.8,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 981.5,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1014.2,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1044.9,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1070.8,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1098.3,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1208.4,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1225.1,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1340.1,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1368.3,
+            "tool": "Bash",
+            "file": ""
+          },
+          {
+            "seconds": 1386.3,
+            "tool": "Bash",
+            "file": ""
+          }
+        ],
+        "tests": [
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ]
+          ],
+          [
+            [
+              "API",
+              true,
+              ""
+            ],
+            [
+              "Phone booking",
+              true,
+              ""
+            ]
+          ]
+        ],
+        "status": "Completed",
+        "files": {
+          "server.js": "88ac81a74282a748de7d0f06132ad43ebd3be575dec1d87529e332ee2dc0522e",
+          "index.html": "0e33f839815263efcb1b1df195e19607618e5f1a9cbd1afa7a71c054b2f96e9d",
+          "app.js": "5e1757d5b66eb936c0ff1a094ada89a94beb2922c322d4ecd571db0cf9226459",
+          "style.css": "e029ed5bf0efbee04da3a61b283dec41881faa3d95b5c8e26fec083fd9ce12cb"
+        },
+        "profile": {
+          "model": "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+          "alias": "muse-glimmer-1.5-30b",
+          "reasoning_budget": -1,
+          "effort": "high",
+          "context": 65536,
+          "extra": [
+            "--spec-type",
+            "draft-dflash2",
+            "-md",
+            "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+            "--spec-draft-n-max",
+            "5"
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "hashes": {
+    "server.js": "88ac81a74282a748de7d0f06132ad43ebd3be575dec1d87529e332ee2dc0522e",
+    "index.html": "0e33f839815263efcb1b1df195e19607618e5f1a9cbd1afa7a71c054b2f96e9d",
+    "app.js": "5e1757d5b66eb936c0ff1a094ada89a94beb2922c322d4ecd571db0cf9226459",
+    "style.css": "e029ed5bf0efbee04da3a61b283dec41881faa3d95b5c8e26fec083fd9ce12cb"
+  },
+  "api": 24,
+  "workflows": 16,
+  "access": 6,
+  "points": 92
+}

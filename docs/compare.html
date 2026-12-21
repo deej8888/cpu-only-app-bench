@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tilt Rentals · Three local builds</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #112627; background: #f5f4ed; font-family: Arial, sans-serif; }
+    main { max-width: 1200px; margin: auto; padding: 45px 48px 40px; }
+    .label, .rig, .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .label { font: bold 18px Consolas, monospace; letter-spacing: .075em; text-transform: uppercase; color: #175e53; }
+    .brand { display: flex; gap: 14px; align-items: center; }
+    svg { width: 35px; height: 35px; }
+    h1 { font-size: clamp(42px, 6vw, 77px); line-height: 1.03; letter-spacing: -.055em; margin: 32px 0 14px; }
+    .sub { font-size: 28px; line-height: 1.3; letter-spacing: -.024em; margin: 0 0 31px; }
+    .rig { font-size: 21px; background: #133b35; color: #f7f8f2; padding: 17px 22px; border-radius: 5px; }
+    .rig b { color: #ccf591; }
+    .models { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 27px; padding: 32px 0; }
+    article { min-width: 0; }
+    h2 { margin: 0; font-size: 24px; letter-spacing: -.03em; }
+    .details { font: 17px Consolas, monospace; color: #465c56; margin: 6px 0 17px; }
+    time { display: block; font-size: clamp(32px, 3.8vw, 46px); font-weight: 700; letter-spacing: -.05em; }
+    .track { height: 8px; margin: 13px 0 25px; background: #d4dbd2; border-radius: 3px; }
+    .track i { display:block; height:100%; background:#157665; border-radius: inherit; }
+    a { display:block; color: inherit; }
+    a:focus-visible { outline: 5px solid #158377; outline-offset: 5px; }
+    img { display:block; width:100%; aspect-ratio: 360/508; object-fit: cover; object-position: top; border-radius: 10px; box-shadow:0 3px 9px #1233241f; }
+    .foot { border-top: 2px solid #244c46; padding-top: 23px; }
+    .foot strong { font-size: 28px; letter-spacing: -.035em; }
+    .foot p { font-size: 19px; line-height: 1.45; margin: 0; color: #384f4a; }
+    @media (min-width: 721px) and (max-width: 1040px) {
+      h2 { min-height: 2.4em; display:flex; align-items: end; }
+    }
+    @media (max-width: 920px) {
+      main { padding: 30px 22px; }
+      .label, .details { font-size: 15px; }
+      .rig { font-size: 17px; }
+      .sub { font-size: 23px; }
+      .models { gap: 17px; }
+      h2 { font-size: 20px; }
+    }
+    @media (max-width: 720px) {
+      .models { grid-template-columns: 1fr; gap: 40px; }
+      main { max-width: 480px; }
+      h2 { font-size: 26px; }
+      time { font-size: 38px; }
+      .rig span { width:100%; }
+      img { aspect-ratio: 360/580; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="label">
+        <span class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="2" width="26" height="32" rx="6"/><circle cx="15" cy="12" r="4"/><circle cx="24" cy="18" r="2.5" fill="currentColor"/><path d="m10 23 6 5m10-5-6 5" stroke-linecap="round"/></svg>Tilt Rentals</span>
+        <span>CPU-only inference</span>
+      </div>
+      <h1>Three models. One desktop CPU.</h1>
+      <p class="sub">Each built a pinball rental app from scratch with a mobile UI, Node.js and SQLite.</p>
+      <div class="rig"><span>Ryzen 9 9950X &nbsp;·&nbsp; 64 GiB RAM</span><span>Claude Code + llama.cpp</span><b>0 GPU layers</b></div>
+    </header>
+    <div class="models">
+      <article>
+        <h2>Qwen4</h2>
+        <p class="details">35B A3B · UD-Q4_K_XL</p>
+        <time datetime="PT41M32S">41m 32s</time>
+        <div class="track" aria-hidden="true"><i style="width:20.90%"></i></div>
+        <a href="../results/qwen/phone.png"><img src="../results/qwen/above-phone.png" alt="See Qwen’s complete mobile interface with a dark booking form"></a>
+      </article>
+      <article>
+        <h2>Muse Glimmer 1.5</h2>
+        <p class="details">30B · INT4-Q4_K</p>
+        <time datetime="PT1H32M53S">1h 32m 53s</time>
+        <div class="track" aria-hidden="true"><i style="width:46.75%"></i></div>
+        <a href="../results/muse/phone.png"><img src="../results/muse/above-phone.png" alt="See Muse’s complete mobile interface with a neon pinball logo"></a>
+      </article>
+      <article>
+        <h2>NemoChonk Nano Preview</h2>
+        <p class="details">95B A7B · MXFP4</p>
+        <time datetime="PT3H18M42S">3h 18m 42s</time>
+        <div class="track" aria-hidden="true"><i style="width:100%"></i></div>
+        <a href="../results/nemo/phone.png"><img src="../results/nemo/above-phone.png" alt="See NemoChonk’s complete mobile interface with a revenue panel"></a>
+      </article>
+    </div>
+    <footer class="foot">
+      <strong>All three passed 46 of 46 automated checks.</strong>
+      <p>One run each, with one context restart. Active time includes tool use and tests. Loading and grading excluded.</p>
+    </footer>
+  </main>
+</body>
+</html>
