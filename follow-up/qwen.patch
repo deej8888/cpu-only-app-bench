@@ -1,0 +1,225 @@
+--- a/app.js
++++ b/app.js
+@@ -19,7 +19,9 @@
+   let bookings = [];
+   let loaded = false;
+   let editing = null;        // { id, version } while editing an existing booking
+-  let pendingKey = null;     // idempotency key kept for safe retry after a lost create response
++  let pendingCreate = null; // Reuse a key only for the same unconfirmed order.
++  let refreshNumber = 0;
++  let draftRevision = 0;
+   let sending = false;
+   let flashId = null;        // booking row to highlight after a mutation
+ 
+@@ -52,14 +54,6 @@
+     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+     const bytes = crypto.getRandomValues(new Uint8Array(16));
+     return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+-  }
+-
+-  async function readJson(res) {
+-    try {
+-      return await res.json();
+-    } catch (_) {
+-      return {};
+-    }
+   }
+ 
+   function showError(msg) {
+@@ -338,6 +332,7 @@
+   function resetCustomerAndQuantities() {
+     $('#customer').value = '';
+     for (const id of IDS) $(`#qty-${id}`).value = '0';
++    updateQuote();
+   }
+ 
+   function exitEditMode() {
+@@ -369,41 +364,65 @@
+   /* ----------------------------------------------------------- mutations */
+ 
+   async function loadState() {
++    const current = ++refreshNumber;
+     try {
+-      const res = await fetch('/api/state', { cache: 'no-store' });
+-      if (!res.ok) throw new Error('server responded with ' + res.status);
+-      const data = await res.json();
+-      bookings = Array.isArray(data.bookings) ? data.bookings : [];
++      const response = await fetch('/api/state', { cache: 'no-store' });
++      if (!response.ok) throw new Error();
++      const data = await response.json();
++      if (!Array.isArray(data.bookings)) throw new Error();
++      if (current !== refreshNumber) return;
++      bookings = data.bookings;
+       loaded = true;
+-    } catch (err) {
+-      loaded = false;
+-      showError('Could not load data from the server. Check that it is running, then press Refresh. (' + err.message + ')');
+-    }
++      renderAll();
++    } catch {
++      if (current !== refreshNumber) return;
++      if (!loaded) $('#list').textContent = 'Bookings unavailable.';
++      showError('Could not refresh bookings. Press Refresh to try again.');
++    }
++  }
++
++  async function save(url, method, payload) {
++    const response = await fetch(url, {
++      method,
++      headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify(payload),
++    });
++    const record = await response.json();
++    if (!response.ok) throw new Error(record.error || 'The server rejected the booking.');
++    if (!record.id || !Number.isInteger(record.version)) throw new Error('Missing booking details.');
++
++    // A confirmed write supersedes any older read. Keep it visible even if the
++    // following reconciliation request fails.
++    ++refreshNumber;
++    const index = bookings.findIndex(b => b.id === record.id);
++    if (index < 0) bookings.push(record);
++    else if (record.version >= bookings[index].version) bookings[index] = record;
++    loaded = true;
++    flashId = record.id;
+     renderAll();
++    return record;
+   }
+ 
+   async function changeStatus(b, status) {
+     clearError();
+     try {
+-      const res = await fetch(`/api/bookings/${encodeURIComponent(b.id)}/status`, {
+-        method: 'POST',
+-        headers: { 'Content-Type': 'application/json' },
+-        body: JSON.stringify({ version: b.version, status }),
+-      });
+-      const data = await readJson(res);
+-      if (!res.ok) throw new Error(data.error || 'request failed with ' + res.status);
+-      flashId = b.id;
++      await save(`/api/bookings/${encodeURIComponent(b.id)}/status`, 'POST', {version: b.version, status});
+       await loadState();
+     } catch (err) {
+-      showError('Could not update booking: ' + err.message);
+-    }
+-  }
+-
+-  async function submitForm(ev) {
+-    ev.preventDefault();
++      showError('Could not confirm the status. Refresh to check. ' + err.message);
++    }
++  }
++
++  function createRequest(payload) {
++    const signature = JSON.stringify(payload);
++    if (pendingCreate?.signature !== signature) pendingCreate = { signature, key: newKey() };
++    return { ...payload, key: pendingCreate.key };
++  }
++
++  async function submitForm(event) {
++    event.preventDefault();
+     if (sending) return;
+     clearError();
+-
+     let payload;
+     try {
+       payload = collectPayload();
+@@ -412,68 +431,41 @@
+       return;
+     }
+ 
++    const submittedRevision = draftRevision;
++    const edit = editing;
+     sending = true;
+     $('#submit').disabled = true;
+-    let networkLost = false;
+-
++    $('#discard').disabled = true;
+     try {
+-      if (editing) {
+-        const id = editing.id;
+-        let res;
+-        try {
+-          res = await fetch('/api/bookings/' + encodeURIComponent(id), {
+-            method: 'PUT',
+-            headers: { 'Content-Type': 'application/json' },
+-            body: JSON.stringify({ ...payload, version: editing.version }),
+-          });
+-        } catch (_) {
+-          networkLost = true;
+-          throw new Error('Network error — the change may or may not have been saved. Check the list, then try again.');
+-        }
+-        const data = await readJson(res);
+-        if (!res.ok) throw new Error(data.error || 'request failed with ' + res.status);
+-        flashId = id;
+-        exitEditMode();
+-        resetCustomerAndQuantities();
+-        await loadState();
++      if (edit) {
++        const saved = await save('/api/bookings/' + encodeURIComponent(edit.id), 'PUT',
++          { ...payload, version: edit.version });
++        if (draftRevision === submittedRevision) exitEditMode();
++        else editing = { id: saved.id, version: saved.version };
+       } else {
+-        if (!pendingKey) pendingKey = newKey(); // reused on retry after a lost response
+-        let res;
+-        try {
+-          res = await fetch('/api/bookings', {
+-            method: 'POST',
+-            headers: { 'Content-Type': 'application/json' },
+-            body: JSON.stringify({ ...payload, key: pendingKey }),
+-          });
+-        } catch (_) {
+-          networkLost = true;
+-          throw new Error('Network error — the booking may or may not have been saved. Press the button again to retry safely with the same key.');
+-        }
+-        const data = await readJson(res);
+-        pendingKey = null; // we got an answer; next booking gets a fresh key
+-        if (!res.ok) throw new Error(data.error || 'request failed with ' + res.status);
+-        flashId = data.id;
+-        resetCustomerAndQuantities();
+-        await loadState();
++        await save('/api/bookings', 'POST', createRequest(payload));
++        pendingCreate = null;
+       }
++      if (draftRevision === submittedRevision) resetCustomerAndQuantities();
++      await loadState();
+     } catch (err) {
+-      showError(err.message);
+-      if (!networkLost) pendingKey = null; // server answered; a rejected request consumed nothing
++      showError('Could not confirm the save. Refresh to check before retrying. ' + err.message);
+     } finally {
+       sending = false;
+       $('#submit').disabled = false;
++      $('#discard').disabled = false;
+     }
+   }
+ 
+   /* --------------------------------------------------------------- wiring */
+ 
++  $('#booking-form').addEventListener('input', () => { draftRevision++; });
+   $('#booking-form').addEventListener('submit', submitForm);
+ 
+   $('#discard').addEventListener('click', () => {
+     exitEditMode();
+     resetCustomerAndQuantities();
+     clearError();
+-    updateQuote();
+     renderCalendar();
+   });
+ 
+@@ -502,7 +494,7 @@
+     if (!b) return;
+     const action = btn.dataset.action;
+     if (action === 'edit') {
+-      startEdit(b);
++      if (!sending) startEdit(b);
+     } else if (action === 'out' || action === 'returned' || action === 'cancelled') {
+       changeStatus(b, action);
+     }
+@@ -512,4 +504,4 @@
+ 
+   updateQuote();
+   loadState();
+-})();
+\ No newline at end of file
++})();
