@@ -219,6 +219,7 @@ function enterEdit(booking) {
   setError('');
   setNotice('');
   updateQuote();
+  renderCalendar();
   elements.form.scrollIntoView({ behavior: 'smooth', block: 'start' });
   elements.customer.focus({ preventScroll: true });
 }
@@ -562,18 +563,20 @@ elements.refresh.addEventListener('click', async () => {
   if (loaded) setNotice('Desk refreshed from the server.');
 });
 elements.search.addEventListener('input', renderBookingList);
+elements.search.addEventListener('change', renderBookingList);
 elements.filter.addEventListener('change', renderBookingList);
 elements.customer.addEventListener('input', updateQuote);
-elements.start.addEventListener('input', () => {
+const updateDates = () => {
   updateQuote();
   renderCalendar();
-});
-elements.end.addEventListener('input', () => {
-  updateQuote();
-  renderCalendar();
-});
+};
+elements.start.addEventListener('input', updateDates);
+elements.start.addEventListener('change', updateDates);
+elements.end.addEventListener('input', updateDates);
+elements.end.addEventListener('change', updateDates);
 for (const machine of MACHINES) {
   quantityInputs[machine.id].addEventListener('input', updateQuote);
+  quantityInputs[machine.id].addEventListener('change', updateQuote);
 }
 
 resetCreateForm(true);

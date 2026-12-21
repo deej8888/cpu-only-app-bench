@@ -115,7 +115,7 @@ function normalizeBookingPayload(payload) {
       throw invalid(`Unknown machine ID: ${id}.`);
     }
     const quantity = payload.items[id];
-    if (!Number.isSafeInteger(quantity) || quantity <= 0) {
+    if (!Number.isInteger(quantity) || quantity <= 0) {
       throw invalid(`Quantity for ${id} must be a positive integer.`);
     }
   }
@@ -132,8 +132,7 @@ function normalizeBookingPayload(payload) {
     items,
     startTimestamp: range.start,
     endTimestamp: range.end,
-    days: range.days,
-    total: calculateTotal(items, range.start, range.end)
+    days: range.days
   };
 }
 
@@ -332,6 +331,7 @@ function createBooking(body) {
       return { status: 200, booking: current };
     }
     assertCapacity(normalized);
+    normalized.total = calculateTotal(normalized.items, normalized.startTimestamp, normalized.endTimestamp);
     const id = makeId();
     const itemsJson = JSON.stringify(normalized.items);
     db.prepare(`
@@ -356,6 +356,7 @@ function updateBooking(id, body) {
     if (current.status !== 'booked') throw conflict('Only booked reservations can be edited.');
     if (current.version !== version) throw conflict('This booking was changed elsewhere; reload and try again.');
     assertCapacity(normalized, id);
+    normalized.total = calculateTotal(normalized.items, normalized.startTimestamp, normalized.endTimestamp);
     db.prepare(`
       UPDATE bookings
       SET customer = ?, start = ?, end = ?, items = ?, total = ?, version = version + 1
@@ -368,8 +369,8 @@ function updateBooking(id, body) {
 function changeStatus(id, body) {
   requireObject(body);
   const version = requireVersion(body);
-  if (typeof body.status !== 'string' || !['out', 'cancelled', 'returned'].includes(body.status)) {
-    throw invalid('Status must be out, cancelled, or returned.');
+  if (typeof body.status !== 'string' || !['booked', 'out', 'cancelled', 'returned'].includes(body.status)) {
+    throw invalid('Status must be booked, out, cancelled, or returned.');
   }
   return transaction(() => {
     const current = getBooking(id);
