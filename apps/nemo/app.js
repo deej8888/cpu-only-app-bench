@@ -387,9 +387,9 @@ function renderCalendar() {
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
   headerRow.append(makeElement('th', '', 'Machine'));
-  for (const day of days) {
-    const timestamp = parseDate(day);
-    const date = new Date(timestamp);
+  for (let index = 0; index < days.length; index += 1) {
+    const day = days[index];
+    const date = new Date(range.start + index * DAY_MS);
     const th = makeElement('th');
     th.scope = 'col';
     th.append(makeElement('span', 'day-name', DAY_NAMES[date.getUTCDay()]));
